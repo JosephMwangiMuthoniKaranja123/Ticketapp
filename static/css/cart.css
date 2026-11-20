@@ -1,0 +1,186 @@
+/* static/css/cart.css
+   Cart page: list of ticket rows, total, checkout button. */
+
+:root {
+  --ink: #131a2e;
+  --ink-soft: #55607a;
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --line: #d6dce8;
+  --bar: #131a2e;
+  --on-bar: #ffffff;
+  --bar-soft: #c3cbe0;
+  --accent: #e8334f;
+  --accent-dark: #c9203b;
+  --on-accent: #ffffff;
+  --teal: #0f8f8c;
+
+  --font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8ecf8;
+    --ink-soft: #9ba6c4;
+    --paper: #0e1322;
+    --surface: #171e34;
+    --line: #2a3454;
+    --bar: #090d19;
+    --on-bar: #ffffff;
+    --bar-soft: #9ba6c4;
+    --accent: #ff5a73;
+    --accent-dark: #ff7d90;
+    --on-accent: #0e1322;
+    --teal: #3cc7c3;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 1.5rem) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Optional page heading, e.g. <h1>Your cart</h1> */
+body > h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+/* ================= Cart items ================= */
+
+body > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.75rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* Ticket name */
+body > div > h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Quantity */
+body > div > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ================= Empty cart ================= */
+
+body > p:not(:last-of-type) {
+  margin: 0 0 0.75rem;
+  padding: 3rem 1.5rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* ================= Total ================= */
+
+/* The last paragraph on the page is the total */
+body > p:last-of-type {
+  margin: 1.5rem 0 1rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--bar);
+  color: var(--on-bar);
+  border-radius: var(--radius);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ================= Checkout ================= */
+
+body > a {
+  display: block;
+  padding: 0.9rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+body > a:hover {
+  background: var(--accent-dark);
+}
+
+body > a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+body > div > h3 { flex: 1; }
+body > div > form { margin: 0; }
+
+.remove-btn {
+  padding: 0.4rem 1rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.remove-btn:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.remove-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ================= Small screens and motion ================= */
+
+@media (max-width: 480px) {
+  body > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body > p:last-of-type {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

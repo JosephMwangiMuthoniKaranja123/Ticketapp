@@ -1,6 +1,9 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
-    <head></head>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/addevent.css' %}">
+    </head>
     <body>
     {% if messages %}
      {% for message in messages %}

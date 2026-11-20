@@ -1,0 +1,192 @@
+/* static/css/login.css */
+
+:root {
+  --ink: #131a2e;
+  --ink-soft: #55607a;
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --line: #d6dce8;
+  --accent: #e8334f;
+  --accent-dark: #c9203b;
+  --on-accent: #ffffff;
+  --teal: #0f8f8c;
+  --alert-bg: #fdecef;
+  --alert-text: #8f1329;
+
+  --font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --radius: 8px;
+  --card-width: 400px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8ecf8;
+    --ink-soft: #9ba6c4;
+    --paper: #0e1322;
+    --surface: #171e34;
+    --line: #2a3454;
+    --accent: #ff5a73;
+    --accent-dark: #ff7d90;
+    --on-accent: #0e1322;
+    --teal: #3cc7c3;
+    --alert-bg: #3a1a26;
+    --alert-text: #ffb3c0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Django messages (the <p> tags before the form) ---------- */
+
+body > p {
+  width: 100%;
+  max-width: var(--card-width);
+  margin: 0;
+}
+
+body > p:not(:last-of-type) {
+  padding: 0.75rem 1rem;
+  background: var(--alert-bg);
+  color: var(--alert-text);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+/* ---------- Login form ---------- */
+
+form {
+  width: 100%;
+  max-width: var(--card-width);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* the <br> tags are not needed; the grid handles spacing */
+form br {
+  display: none;
+}
+
+label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-bottom: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover {
+  border-color: var(--ink-soft);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Show password: label on the left, checkbox on the right */
+label[for="showpassword"] {
+  grid-column: 1;
+  margin-top: -0.4rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#showpassword {
+  grid-column: 2;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.4rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--accent-dark);
+}
+
+/* ---------- Register link ---------- */
+
+body > p:last-of-type {
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+body > p:last-of-type a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body > p:last-of-type a:hover {
+  color: var(--accent);
+}
+
+body > p:last-of-type a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

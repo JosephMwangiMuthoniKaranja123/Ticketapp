@@ -1,13 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
     <head>
         <title>Dashboard</title>
+        <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     </head>
-    <body>
+    <body >
         <nav>
             <a href="{% url 'createevent' %}">Sell tickets</a>
-        
+            
             <a>My Tickets</a>
+            
+            
             <a>Orders</a>
             <a href="{% url 'cart' %}">Cart</a>
             <a>Logout</a>

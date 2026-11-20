@@ -1,0 +1,241 @@
+/* static/css/event_details.css
+   Event details page: event info + ticket selection form. */
+
+:root {
+  --ink: #131a2e;
+  --ink-soft: #55607a;
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --line: #d6dce8;
+  --accent: #e8334f;
+  --accent-dark: #c9203b;
+  --on-accent: #ffffff;
+  --teal: #0f8f8c;
+
+  --font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8ecf8;
+    --ink-soft: #9ba6c4;
+    --paper: #0e1322;
+    --surface: #171e34;
+    --line: #2a3454;
+    --accent: #ff5a73;
+    --accent-dark: #ff7d90;
+    --on-accent: #0e1322;
+    --teal: #3cc7c3;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 1.5rem) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= Event information ================= */
+
+/* Event name */
+body > h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* A heading directly followed by another heading ("Event details" above
+   the event name) is shown as a small page title instead. */
+body > h2:has(+ h2) {
+  margin-bottom: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Description */
+body > p:nth-of-type(1) {
+  max-width: 60ch;
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+}
+
+/* Location, date and start time: three chips in a row */
+body > p:nth-of-type(2),
+body > p:nth-of-type(3),
+body > p:nth-of-type(4) {
+  display: inline-block;
+  margin: 0 0.5rem 0.6rem 0;
+  padding: 0.4rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+body > p:nth-of-type(2)::before,
+body > p:nth-of-type(3)::before,
+body > p:nth-of-type(4)::before {
+  margin-right: 0.5rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+body > p:nth-of-type(2)::before { content: "Where"; }
+body > p:nth-of-type(3)::before { content: "Date"; }
+body > p:nth-of-type(4)::before { content: "Starts"; }
+
+/* ================= Tickets ================= */
+
+body > h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* the <br> tags are not needed; the flex gap handles spacing */
+form br {
+  display: none;
+}
+
+/* Each ticket type is one selectable option */
+form label:has(input[type="radio"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+form label:has(input[type="radio"]):hover {
+  border-color: var(--ink-soft);
+}
+
+/* the chosen ticket type */
+form label:has(input[type="radio"]:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+
+form label:has(input[type="radio"]:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ticket name stays left, price and availability go right */
+form label strong {
+  margin-right: auto;
+  font-size: 1.05rem;
+}
+
+/* Quantity */
+form label[for="quantity"] {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+input[type="number"] {
+  width: 6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="number"]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* "No tickets available" */
+form > p {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Add to cart */
+button[type="submit"] {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--accent-dark);
+}
+
+button[type="submit"]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ================= Small screens and motion ================= */
+
+@media (max-width: 480px) {
+  body > p:nth-of-type(2),
+  body > p:nth-of-type(3),
+  body > p:nth-of-type(4) {
+    display: block;
+    border-radius: var(--radius);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

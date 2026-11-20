@@ -76,6 +76,15 @@ def Cart(request):
    return render(request,"cart.html",context)
 
 @login_required
+@require_POST
+def delete_cartitems(request,item_id):
+   
+   cart_item=get_object_or_404(Cartitems,user=request.user,id=item_id)
+   cart_item.delete()
+   return redirect("cart")
+
+
+@login_required
 def Checkout(request):
   
  try:
