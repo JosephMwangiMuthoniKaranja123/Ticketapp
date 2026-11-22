@@ -160,10 +160,10 @@ MAILERS = {
     },
 }
 CSRF_TRUSTED_ORIGINS = [
-    "https://mytickets-env.eba-5zgxnxap.eu-north-1.elasticbeanstalk.com",
+    "http://mytickets-env.eba-5zgxnxap.eu-north-1.elasticbeanstalk.com",
 ]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = False
 
-CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = False
