@@ -41,6 +41,8 @@ def register(request):
          except IntegrityError:
             messages.error(request, "Registration failed. Check your details.")
 
+     return render(request,"register.html")
+
 def login_view(request):
     if request.method =="POST":
          username = request.POST["username"]
