@@ -39,7 +39,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ['.elasticbeanstalk.com']
+ALLOWED_HOSTS = ['.elasticbeanstalk.com','localhost']
 def _add_instance_ip(hosts):
     try:
         req = urllib.request.Request(
@@ -53,9 +53,7 @@ def _add_instance_ip(hosts):
     except Exception:
         pass  # not on EC2 (e.g. local development)
 
-ip=_add_instance_ip()
-if ip:
-    ALLOWED_HOSTS.append(ip)
+
 
 
 # Application definition
