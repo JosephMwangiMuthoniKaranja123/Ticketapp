@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate,login
 from Events.models import Event
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 def homepage(request):
     return render(request,"homepage.html")
@@ -20,7 +21,7 @@ def dashboard(request):
      except Exception as e:
             messages.error(request,e)
      
-
+@ensure_csrf_cookie
 def register(request):
      if request.method == "POST":
          username = request.POST["username"]
