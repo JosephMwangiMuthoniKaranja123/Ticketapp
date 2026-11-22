@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate,login
 from Events.models import Event
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.db import IntegrityError
 
 def homepage(request):
     return render(request,"homepage.html")
@@ -27,7 +28,9 @@ def register(request):
          username = request.POST["username"]
          password = request.POST["password"]
          email = request.POST["email"]
-
+         if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists!")
+            return render(request, "register.html")
          try:
              User.objects.create_user( 
                  username=username,
@@ -35,9 +38,8 @@ def register(request):
                  email=email ) 
              messages.success(request,"Account created successfully")
              return redirect("login") 
-         except Exception as e:
-             messages.error(request,"The username already exists!") 
-     return render(request, "register.html")
+         except IntegrityError:
+            messages.error(request, "Registration failed. Check your details.")
 
 def login_view(request):
     if request.method =="POST":
