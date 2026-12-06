@@ -267,7 +267,7 @@ def initiate_payment(request,order_id):
             amount=amount,
             status="pending"
         )
-      response = stk_push(
+      response = stk_push_request(
             phone_number=phonenumber,
             amount=int(amount),
             order_id=order.id
