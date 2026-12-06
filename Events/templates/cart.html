@@ -19,7 +19,10 @@
          <p> Your cart is empty</p>
          {% endfor %}
          <p>Total amount:{{total}}</p>
-         <a href="{% url 'checkout' %}">Proceed to checkout</a>
+        <form method="POST" action="{% url 'checkout' %}">
+            {% csrf_token %}
+         <button type="submit">Proceed to checkout</button>
+         </form>
          
 
     </body>
