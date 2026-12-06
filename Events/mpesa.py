@@ -27,7 +27,7 @@ def access_token():
     response.raise_for_status()
     return response.json()["access_token"]
 def lipa_na_mpesa_password():
-    timestamp=datetime.now().strftime("%Y%m%D%H%M%S")
+    timestamp=datetime.now().strftime("%Y%m%d%H%M%S")
     password_string=SHORTCODE + PASSKEY + timestamp
     password=base64.b64encode(password_string.encode()).decode("utf-8")
     return timestamp,password
@@ -37,7 +37,7 @@ def stk_push_request(phonenumber,amount,order_id):
         raise ValueError("MPESA CONFIGURATION INCOMPLETE")
     url = f"{BASE_URL}/mpesa/stkpush/v1/processrequest"
     access_token=access_token()
-    password,timestamp=lipa_na_mpesa_password()
+    timestamp,password=lipa_na_mpesa_password()
 
     headers={
         "Authorization":f"Bearer {access_token}",
