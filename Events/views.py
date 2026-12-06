@@ -8,7 +8,7 @@ from decimal import Decimal
 import re
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from .mpesa import stk_push
+from .mpesa import stk_push_request
 import logging
 from django.db.models import F
 
