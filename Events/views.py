@@ -303,9 +303,9 @@ def initiate_payment(request,order_id):
 
         return redirect("payment_page",order_id=order.id)
 
-   @csrf_exempt
-   @require_POST
-   def mpesa_callback(request):
+@csrf_exempt
+@require_POST
+def mpesa_callback(request):
       try:
          import json
          data= json.loads(request.body)
