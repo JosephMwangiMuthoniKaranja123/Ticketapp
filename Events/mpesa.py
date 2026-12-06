@@ -41,7 +41,7 @@ def stk_push_request(phonenumber,amount,order_id):
 
     headers={
         "Authorization":f"Bearer {access_token}",
-        "Contenttype":"application\json",
+         "Content-Type": "application/json",
     }
     payload = {
         "BusinessShortCode": SHORTCODE,
