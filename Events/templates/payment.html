@@ -1,0 +1,17 @@
+!<!DOCTYPE html>
+<html>
+    <head>
+    <title>Ticket payment</title>
+    </head>
+    <body>
+        <h4>Complete your payment</h4>
+        <p>order id: {{order.id}}</p>
+        <p>order amount: {{order.amount}}</p>
+        <form method="post" action="{% url 'initiate_payment' order.id %}">
+             {% csrf_token %}
+        <label for="phonenummber">Enter phonenummber:</label>
+        <input id="phonenummber" placeholder="+2547,,,,,,,," name="phonenummber" required>
+        <button type="submit">Pay with mpesa</button>
+        </form>
+    </body>
+</html>
